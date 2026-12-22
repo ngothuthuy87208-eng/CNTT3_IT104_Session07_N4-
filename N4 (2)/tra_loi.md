@@ -1,8 +1,7 @@
-## 1. Khi chưa đặt thứ tự lớp cho `.overlay`, chuột phải vào tên phòng khám ở đầu trang, chọn Kiểm tra, phần tử được chọn là gì và vì sao?
+1. **Khi chưa đặt thứ tự lớp cho `.overlay`, chuột phải vào tên phòng khám ở đầu trang, chọn Kiểm tra, phần tử được chọn là gì và vì sao?**
+   - Phần tử được chọn là `p.site-name` (`<p class="site-name">`).
+   - Vì `header` có `position: sticky; z-index: 10;` (tạo ngữ cảnh xếp chồng với thứ tự cao hơn phần tử định vị không có `z-index` rõ ràng là `auto` ở cùng ngữ cảnh gốc), nên `header` và nội dung bên trong nằm đè lên `.overlay`, khiến chuột phải tại tên phòng khám bắt trúng `p.site-name`.
 
-- **Phần tử được chọn:** `<p class="site-name">` (`p.site-name`).
-- **Lý do:** Trong CSS hiện có, `header` được đặt `position: sticky; z-index: 10;` nên có thứ tự lớp là `10`. Khi `.overlay` chưa khai báo `z-index` (mặc định là `auto`), nó xếp dưới `header`. Vì vậy `header` (và phần tử `<p class="site-name">` bên trong) nằm đè lên trên lớp phủ `.overlay`, nên khi chuột phải vào tên phòng khám ở đầu trang và chọn Kiểm tra, DevTools sẽ chọn trúng `p.site-name`.
-
-## 2. Điểm tựa của nút "Đóng" là gì nếu bỏ `position` của `.dialog`?
-
-- Điểm tựa của nút "Đóng" (`.close-link` có `position: absolute`) là **`.overlay`** (lớp phủ), không phải khung nhìn ban đầu.
+2. **Điểm tựa của nút "Đóng" là gì nếu bỏ `position` của `.dialog`?**
+   - Điểm tựa là `.overlay` (`<div class="overlay">`, đang có `position: fixed`).
+   - Vì phần tử `position: absolute` (`.close-link`) lấy tổ tiên gần nhất có `position` khác `static` làm khối chứa định vị; khi bỏ `position: relative` của `.dialog`, tổ tiên gần nhất thỏa mãn là `.overlay` chứ không phải khung nhìn ban đầu.
